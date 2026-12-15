@@ -1,0 +1,132 @@
+/* Tool-specific layout on top of the shared Open MSME style.css.
+   The printed sheet's own markup (.paper and below) is styled once and used twice:
+   on screen inside #preview, and in the print-only #printout. */
+
+:root { --wrapw: 1280px; }
+.wrap { max-width: var(--wrapw); }
+[hidden] { display:none !important; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.fine { font-size:.8rem; color:var(--ink-3); margin:6px 0 0; }
+.muted { color:var(--ink-3); font-size:.85rem; }
+.toolbar { margin:22px 0 4px; }
+.btnrow.tight { margin-top:10px; gap:6px; }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.card.block { margin:18px 0; }
+.cardhead { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.cardhead h2 { margin:0 !important; }
+.hgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:0 14px; }
+.hgrid .wide { grid-column:1 / -1; }
+.row4 { display:grid; grid-template-columns:repeat(auto-fill,minmax(185px,1fr)); gap:0 14px; margin-top:4px; }
+
+/* quantity-break table */
+table.tiers { border-collapse:collapse; width:100%; max-width:560px; font-size:.9rem; }
+table.tiers th { text-align:left; font-size:.75rem; color:var(--ink-2); padding:0 6px 6px 0; white-space:nowrap; }
+table.tiers th.num, table.tiers td.num { text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; }
+table.tiers td { padding:3px 6px 3px 0; }
+table.tiers input { width:110px; padding:8px 9px; font-size:.88rem; border-radius:7px; font-family:var(--mono); }
+table.tiers tr.base input { background:var(--surface-2); }
+
+/* product table */
+.tablewrap { overflow-x:auto; }
+table.prods { border-collapse:collapse; width:100%; }
+table.prods th { text-align:left; font-size:.73rem; color:var(--ink-2); white-space:nowrap; padding:0 3px 6px; }
+table.prods td { padding:4px 3px; vertical-align:top; }
+table.prods input { padding:7px 8px; font-size:.85rem; border-radius:7px; }
+table.prods input.num { font-family:var(--mono); text-align:right; }
+td input.w-sku { width:92px; } td input.w-name { width:170px; } td input.w-cat { width:110px; }
+td input.w-col { width:100px; } td input.w-size { width:92px; } td input.w-hs { width:84px; }
+td input.w-money { width:92px; } td input.w-qty { width:62px; } td input.w-lead { width:92px; }
+table.prods input.bad { border-color:var(--bad); outline-color:var(--bad); }
+td.atmoq { font-family:var(--mono); font-size:.8rem; color:var(--ink-2); white-space:nowrap; min-width:96px; }
+td.atmoq .sub { display:block; color:var(--ink-3); font-size:.72rem; }
+.rm { padding:6px 9px; font-size:.8rem; }
+
+/* photo cell */
+.pic { width:62px; }
+.pic button { display:block; width:62px; height:62px; padding:0; border:1px dashed var(--line-2); border-radius:7px; background:var(--surface-2); color:var(--ink-3); font:600 .68rem/1.2 var(--sans); cursor:pointer; overflow:hidden; }
+.pic button:hover { border-color:var(--tool); color:var(--ink-2); }
+.pic button img { display:block; width:100%; height:100%; object-fit:cover; }
+.pic .drop { margin-top:3px; font-size:.68rem; background:none; border:none; color:var(--ink-3); cursor:pointer; padding:0; width:auto; height:auto; }
+.pic .drop:hover { color:var(--bad); }
+
+/* issue list */
+.issues { list-style:none; margin:0; padding:0; font-size:.88rem; }
+.issues li { padding:7px 0; border-bottom:1px solid var(--line); color:var(--ink-2); }
+.issues li:last-child { border-bottom:none; }
+.issues .lvl { display:inline-block; min-width:52px; margin-right:8px; font:700 .7rem/1 var(--mono); text-transform:uppercase; }
+.issues li.error .lvl { color:var(--bad); }
+.issues li.warn .lvl { color:var(--warn); }
+.issues li.ok { color:var(--ok); }
+.chip { display:inline-block; font:700 .72rem/1 var(--mono); padding:6px 9px; border-radius:6px; border:1px solid var(--line-2); color:var(--ink-3); }
+.chip.v-ok { color:var(--ok); border-color:var(--ok); }
+.chip.v-warn { color:var(--warn); border-color:var(--warn); }
+.chip.v-error { color:#fff; background:var(--bad); border-color:var(--bad); }
+
+/* ---- the printed sheet ---- */
+.preview { overflow-x:auto; }
+.preview .paper { width:186mm; max-width:100%; margin:0 auto; background:#fff; color:#111; padding:10mm; border:1px solid var(--line-2); border-radius:4px; }
+.printout { display:none; }
+
+.paper { font:10pt/1.4 Helvetica,Arial,sans-serif; }
+.paper a { color:inherit; }
+.phead { border-bottom:1.2pt solid #111; padding-bottom:3mm; margin-bottom:4mm; }
+.phead h1 { font-size:19pt; line-height:1.1; margin:0; letter-spacing:-.01em; }
+.phead .psub { font-size:11pt; margin:1mm 0 0; color:#333; }
+.phead .pmeta { font-size:8.5pt; color:#444; margin:2.5mm 0 0; display:flex; flex-wrap:wrap; gap:1mm 5mm; }
+.phead .pintro { font-size:9pt; color:#222; margin:2mm 0 0; max-width:60em; }
+.pbreaks { font-size:8.5pt; color:#222; background:#f1f1f1; border:0.5pt solid #ccc; padding:1.6mm 2.4mm; margin:0 0 4mm; }
+.pbreaks b { font-weight:700; }
+.pgrp { font-size:11pt; font-weight:700; margin:5mm 0 1.6mm; padding-bottom:1mm; border-bottom:0.8pt solid #111; display:flex; justify-content:space-between; align-items:baseline; gap:4mm; }
+.pgrp .gs { font-size:8pt; font-weight:400; color:#555; font-family:Helvetica,Arial,sans-serif; }
+
+table.pls { width:100%; border-collapse:collapse; }
+table.pls th, table.pls td { border-bottom:0.5pt solid #d0d0d0; padding:1.4mm 1.6mm; text-align:left; vertical-align:top; font-size:8.5pt; }
+table.pls thead th { background:#ececec; border-bottom:0.8pt solid #999; font-size:7.5pt; text-transform:uppercase; letter-spacing:.03em; color:#222; white-space:nowrap; }
+/* Width hints, not caps: auto layout still grows a column whose content needs it, but
+   without them the figure columns steal width from the product description. */
+table.pls th:nth-child(2) { width:18mm; } table.pls th:nth-child(3) { width:48mm; }
+table.pls th:nth-child(4) { width:15mm; } table.pls th:nth-child(5) { width:30mm; }
+table.pls th:nth-child(6) { width:21mm; } table.pls th:nth-child(7) { width:19mm; }
+table.pls th:nth-child(8) { width:13mm; }
+table.pls td.num, table.pls th.num { text-align:right; font-variant-numeric:tabular-nums; }
+table.pls tr { break-inside:avoid; page-break-inside:avoid; }
+table.pls td.pph { width:22mm; padding:1.2mm; }
+table.pls td.pph img { display:block; width:20mm; height:20mm; object-fit:cover; border:0.5pt solid #ccc; }
+table.pls td.pph .noimg { width:20mm; height:20mm; border:0.5pt dashed #bbb; }
+table.pls .sku { font-weight:700; white-space:nowrap; }
+table.pls .pname { font-size:9pt; }
+table.pls .attr { color:#555; font-size:7.5pt; }
+table.pls .brk { color:#333; font-size:7.5pt; white-space:nowrap; }
+table.pls .mar { color:#555; font-size:7.5pt; white-space:nowrap; }
+table.pls .miss { color:#9b1c1c; font-style:italic; }
+table.pls .price { font-weight:700; white-space:nowrap; }
+
+.lb { display:grid; gap:5mm; }
+.lb.c2 { grid-template-columns:1fr 1fr; }
+.lb.c3 { grid-template-columns:1fr 1fr 1fr; }
+.lbc { break-inside:avoid; page-break-inside:avoid; }
+.lbc .shot { width:100%; aspect-ratio:1/1; object-fit:cover; border:0.5pt solid #ccc; display:block; background:#f6f6f6; }
+.lbc .noshot { width:100%; aspect-ratio:1/1; border:0.5pt dashed #bbb; background:#f6f6f6; }
+.lbc .cap { margin-top:1.6mm; font-size:8.5pt; line-height:1.35; }
+.lbc .cap .sku { font-weight:700; }
+.lbc .cap .nm { display:block; }
+.lbc .cap .pr { display:block; color:#222; }
+.lbc .cap .at { display:block; color:#555; font-size:7.5pt; }
+.pfoot { margin-top:6mm; padding-top:2mm; border-top:0.5pt solid #999; font-size:7.5pt; color:#444; }
+.pempty { padding:12mm 0; text-align:center; color:#777; font-size:9pt; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  main#app, .topbar, .foot { display:none !important; }
+  body { background:#fff; }
+  .printout { display:block; }
+  .paper { padding:0; border:0; width:auto; }
+  .phead, .pgrp { break-after:avoid; page-break-after:avoid; }
+  table.pls thead { display:table-header-group; }
+  table.pls thead th, .pbreaks, table.pls td.pph img { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+}
+
+@media (max-width:700px) {
+  .hgrid, .row4 { grid-template-columns:1fr; }
+  .preview .paper { padding:6mm; }
+}

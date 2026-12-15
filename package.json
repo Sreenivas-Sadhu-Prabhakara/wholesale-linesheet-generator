@@ -1,0 +1,6 @@
+{
+  "name": "wholesale-linesheet-generator",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

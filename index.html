@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Wholesale linesheet generator for craft brands · Open MSME</title>
+  <meta name="description" content="Turn a product list into a print-ready wholesale linesheet and lookbook — SKUs, wholesale and MSRP, quantity breaks, MOQ, lead times and HS codes. Free, works offline, photos never leave your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Wholesale linesheet generator for craft brands · Open MSME">
+  <meta property="og:description" content="Build a buyer-ready linesheet from your product list — quantity breaks, MOQ, lead times — and print it or save it as PDF. Entirely in your browser.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">linesheet</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Craft &amp; handloom · India &amp; Philippines</div>
+        <h1>Wholesale linesheet generator</h1>
+        <p class="lede">Turn your product list into a linesheet a retail buyer can actually order from — SKU, photo, wholesale and MSRP, quantity breaks, MOQ and lead time — then print it or save it as a PDF. Photos are read in this browser and never uploaded anywhere.</p>
+        <div class="who">
+          <span class="pill">Craft wholesalers &amp; D2C makers</span>
+          <span class="pill">Print / Save as PDF</span>
+          <span class="pill reg">Optional HSN / HS code column</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="toolbar btnrow tight">
+        <button class="btn primary" id="b-print" type="button">Print / Save PDF</button>
+        <button class="btn ghost" id="b-add" type="button">Add product</button>
+        <button class="btn ghost" id="b-import" type="button">Import CSV</button>
+        <button class="btn ghost" id="b-csv" type="button">Export CSV</button>
+        <button class="btn ghost" id="b-save" type="button">Save sheet file</button>
+        <button class="btn ghost" id="b-open" type="button">Open sheet file</button>
+        <button class="btn ghost" id="b-sample" type="button">Load example</button>
+        <button class="btn ghost" id="b-clear" type="button">Clear all</button>
+        <input type="file" id="f-open" accept="application/json,.json" class="sr" tabindex="-1" aria-hidden="true">
+        <input type="file" id="f-csv" accept="text/csv,.csv,.txt" class="sr" tabindex="-1" aria-hidden="true">
+      </div>
+      <p class="fine" id="saved-note" aria-live="polite">Everything you type is kept in this browser only.</p>
+
+      <section class="card block">
+        <div class="cardhead"><h2>Sheet header</h2><span class="muted">Printed at the top of every page</span></div>
+        <div class="hgrid">
+          <div class="field">
+            <label for="h-brand">Brand / workshop name</label>
+            <div class="inp"><input type="text" id="h-brand" data-h="brand" maxlength="80" placeholder="Nilaya Crafts"></div>
+          </div>
+          <div class="field">
+            <label for="h-collection">Collection / season</label>
+            <div class="inp"><input type="text" id="h-collection" data-h="collection" maxlength="80" placeholder="Spring 2027"></div>
+          </div>
+          <div class="field">
+            <label for="h-validUntil">Prices valid until</label>
+            <div class="inp"><input type="text" id="h-validUntil" data-h="validUntil" maxlength="40" placeholder="31 March 2027"></div>
+          </div>
+          <div class="field">
+            <label for="h-contact">Contact for orders</label>
+            <div class="inp"><input type="text" id="h-contact" data-h="contact" maxlength="120" placeholder="orders@nilaya.example · +91 98xxx xxxxx"></div>
+          </div>
+          <div class="field">
+            <label for="h-shipFrom">Ships from</label>
+            <div class="inp"><input type="text" id="h-shipFrom" data-h="shipFrom" maxlength="80" placeholder="Jaipur, India"></div>
+          </div>
+          <div class="field">
+            <label for="h-terms">Payment / shipping terms</label>
+            <div class="inp"><input type="text" id="h-terms" data-h="terms" maxlength="160" placeholder="50% with order, balance before dispatch · Ex-works"></div>
+          </div>
+          <div class="field wide">
+            <label for="h-intro">Short introduction <span class="hint">one or two lines, printed under the header</span></label>
+            <div class="inp"><input type="text" id="h-intro" data-h="intro" maxlength="240" placeholder="Hand-block printed cotton, made by a 14-weaver cluster in Bagru."></div>
+          </div>
+        </div>
+        <div class="row4">
+          <div class="field">
+            <label>Currency</label>
+            <div class="seg" role="group" aria-label="Currency">
+              <button type="button" data-cur="INR" aria-pressed="true">&#8377; INR</button>
+              <button type="button" data-cur="PHP" aria-pressed="false">&#8369; PHP</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>What to print</label>
+            <div class="seg" role="group" aria-label="What to print">
+              <button type="button" data-layout="linesheet" aria-pressed="true">Linesheet</button>
+              <button type="button" data-layout="lookbook" aria-pressed="false">Lookbook</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Lookbook photos per row</label>
+            <div class="seg" role="group" aria-label="Lookbook photos per row">
+              <button type="button" data-cols="2" aria-pressed="true">2 up</button>
+              <button type="button" data-cols="3" aria-pressed="false">3 up</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="h-group">Group products by</label>
+            <select id="h-group">
+              <option value="category">Collection / category</option>
+              <option value="sizes">Size</option>
+              <option value="colours">Colour</option>
+              <option value="">Do not group</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card block">
+        <div class="cardhead">
+          <h2>Quantity breaks</h2>
+          <span class="muted">Applied to every product&rsquo;s wholesale price</span>
+        </div>
+        <p class="fine">The first line is your list price at one unit. Add the quantities at which the price drops — the discount is taken off each product&rsquo;s wholesale price and rounded to the whole <span id="minor-name">paisa</span>.</p>
+        <table class="tiers">
+          <thead>
+            <tr><th scope="col">From quantity</th><th scope="col">Discount %</th><th scope="col" class="num">Example on <span class="exsym">&#8377;</span>1,000.00</th><th scope="col"><span class="sr">Remove</span></th></tr>
+          </thead>
+          <tbody id="tier-body"></tbody>
+        </table>
+        <div class="btnrow tight"><button class="btn ghost" id="b-tier" type="button">Add a break</button></div>
+      </section>
+
+      <section class="card block">
+        <div class="cardhead">
+          <h2>Products</h2>
+          <span class="muted" id="row-count">0 products</span>
+        </div>
+        <div class="tablewrap">
+          <table class="prods">
+            <thead>
+              <tr>
+                <th scope="col">Photo</th>
+                <th scope="col">SKU</th>
+                <th scope="col">Product</th>
+                <th scope="col">Collection</th>
+                <th scope="col">Colours</th>
+                <th scope="col">Size</th>
+                <th scope="col">HSN / HS</th>
+                <th scope="col">Wholesale</th>
+                <th scope="col">RRP / MSRP</th>
+                <th scope="col">MOQ</th>
+                <th scope="col">Lead time</th>
+                <th scope="col">At MOQ</th>
+                <th scope="col"><span class="sr">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="prod-body"></tbody>
+          </table>
+        </div>
+        <p class="fine">Photos are resized in this browser to fit a printed sheet (long edge 1000&nbsp;px) and stored with the sheet. Nothing is uploaded.</p>
+      </section>
+
+      <section class="card block">
+        <div class="cardhead"><h2>Before you send it</h2><span class="chip" id="verdict">&mdash;</span></div>
+        <ul class="issues" id="issues"></ul>
+      </section>
+
+      <section class="card block">
+        <div class="cardhead"><h2>Preview</h2><span class="muted">The printed sheet, at screen size</span></div>
+        <div class="preview" id="preview"></div>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>A linesheet is the one document a retail buyer asks for before placing a wholesale order. It is not a catalogue and not a quotation: it is a flat list of what you sell, at what wholesale price, in what minimum quantity, and how long you take to ship. This tool builds that list and prints it.</p>
+        <p><strong>Prices are held as whole paise or centavos</strong>, never as decimal fractions in memory. A 7.5% quantity break on &#8377;1,249.50 is worked out as <code>124950 &times; 9250 &divide; 10000</code> and rounded half-up to the nearest whole paisa, giving &#8377;1,155.79 — the same figure every time, on every machine. MSRP margin is shown as the retailer&rsquo;s margin on the retail price, <code>(MSRP &minus; wholesale) &divide; MSRP</code>, and as a markup multiple, where <strong>2.00&times; is &ldquo;keystone&rdquo;</strong>, the markup most Western boutiques work to.</p>
+        <p><strong>Quantity breaks</strong> are a single table applied to every product. Each break is a <em>from quantity</em> and a discount: a buyer reaching that quantity on a style pays the lower price. The <em>At MOQ</em> column shows what one style actually costs at its own minimum order quantity, which is the number a buyer works from.</p>
+        <p><strong>Grouping</strong> sorts the printed sheet into sections by collection, size or colour, keeping the order you entered. Products with that field blank collect into one &ldquo;Uncategorised&rdquo; section at the end rather than disappearing.</p>
+        <p><strong>Photos stay in this browser.</strong> A chosen photo is drawn onto a canvas, scaled so its long edge is 1000&nbsp;px, re-encoded as JPEG and kept with the sheet in this browser&rsquo;s local storage. There is no server and no upload; the page makes no network requests at all after it loads.</p>
+
+        <h2>Printing</h2>
+        <p>Print, or &ldquo;Save as PDF&rdquo; from your browser&rsquo;s print dialogue, produces the sheet at <strong>A4</strong> with 12&nbsp;mm margins. The <strong>linesheet</strong> layout is a table — thumbnail, SKU, product, colours and sizes, HS code, wholesale with each quantity break, MSRP with the retailer&rsquo;s margin, MOQ and lead time — with rows kept whole across page breaks. The <strong>lookbook</strong> layout is a photo grid, two or three to a row, with the SKU, price and MOQ under each. Switch between them with &ldquo;What to print&rdquo;; the preview above shows what will come out.</p>
+        <p>In the print dialogue, turn <strong>background graphics on</strong> so section headings and the price-break shading survive, and leave headers and footers off.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p><strong>Rounding.</strong> Break prices are rounded half away from zero to the whole minor unit (paisa or centavo), because a quoted break price has to be a payable amount. A price entered with more than two decimals is refused rather than rounded — a quoted price should not be changed quietly.</p>
+          <p><strong>Quantity breaks are per style, not per order.</strong> The quantity on a break is read as units of one SKU, which is how a craft linesheet is normally written. If your breaks apply to the whole order value instead, state that in the terms line.</p>
+          <p><strong>A break that gets worse as the quantity rises is dropped</strong> when the sheet is loaded — a 10% break at 48 units followed by an 8% break at 96 is treated as a data-entry slip, not as a price.</p>
+          <p><strong>MSRP is a recommendation.</strong> Resale price maintenance — telling a retailer what they must charge — is restricted in many markets, including under India&rsquo;s Competition Act, 2002 and the Philippine Competition Act (Republic Act No. 10667). The column is labelled <em>recommended</em> retail price. Check current rules with a competition lawyer before making retail pricing a condition of supply.</p>
+          <p><strong>HSN / HS codes are yours to supply.</strong> The tool only checks that a code is 6 to 10 digits, the shape of a tariff code. It carries no tariff schedule and will not tell you which code your product falls under — that is a classification decision, and a wrong code on an invoice is your liability. Check the current schedule, or ask your customs broker.</p>
+          <p><strong>Taxes are not shown.</strong> Wholesale prices here are the price of the goods. GST, VAT, duty, freight and insurance depend on the buyer, the Incoterm and the destination, so they are not computed. Say in the terms line whether your prices include tax.</p>
+          <p><strong>Currency.</strong> Picking &#8377; INR or &#8369; PHP changes only the symbol and the number formatting. Nothing is converted between currencies and no exchange rate is used.</p>
+          <p><strong>Local storage.</strong> The sheet and its photos live in this browser&rsquo;s local storage, which is a few megabytes. Large photo sets may not fit — the tool says so, and &ldquo;Save sheet file&rdquo; writes everything to a file you keep. Clearing browser data deletes anything unsaved.</p>
+        </details>
+
+        <div class="note">Sales collateral, not a contract. The prices, minimums, lead times and terms on the printed sheet are the ones you typed; check them before you send it to a buyer.</div>
+      </section>
+    </div>
+  </main>
+
+  <div class="printout" id="printout" aria-hidden="true"></div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/linesheet.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
